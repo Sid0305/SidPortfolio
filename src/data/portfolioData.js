@@ -8,7 +8,6 @@ export const personalDetails = {
   location: "Ghaziabad, Uttar Pradesh, India",
   github: "https://github.com/Sid0305",
   linkedin: "https://www.linkedin.com/in/siddharth-bharti-590ab9380/",
-  twitter: "https://twitter.com/siddharth_bharti",
   aboutSummary: `I'm a Java Backend Developer with 3+ months of professional experience building scalable and reliable backend systems using Java, Spring Boot, and Microservices. I love solving real-world problems, designing clean APIs, optimizing database queries, and expanding my knowledge in distributed systems.`,
   careerFocus: [
     "Java Backend Development",

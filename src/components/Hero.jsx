@@ -1,20 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Mail, 
   ArrowRight, 
-  Briefcase, 
-  Code2, 
-  Cpu, 
-  Zap, 
   Terminal, 
-  Database,
-  Layers,
-  Server
+  Check, 
+  Copy,
+  Sparkles,
+  Code2,
+  Cpu,
+  Layers
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { personalDetails } from '../data/portfolioData';
 
-const Hero = ({ onOpenResume }) => {
+const Hero = ({ onOpenResume, onOpenTerminal }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(personalDetails.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <section id="home" className="hero-section">
       <div className="container">
@@ -23,8 +30,8 @@ const Hero = ({ onOpenResume }) => {
           <div className="hero-content">
             <div className="badge-wrapper">
               <span className="hero-badge">
-                <Terminal size={14} className="badge-icon" />
-                {personalDetails.badge}
+                <span className="status-pulse"></span>
+                <span>Available for Java Backend Roles</span>
               </span>
             </div>
 
@@ -47,60 +54,64 @@ const Hero = ({ onOpenResume }) => {
                 <ArrowRight size={18} />
               </a>
 
-              <a href="#contact" className="btn btn-outline hero-btn">
-                <span>Contact Me</span>
-              </a>
+              <button className="btn btn-terminal hero-btn" onClick={onOpenTerminal}>
+                <Terminal size={18} />
+                <span>Launch CLI Console</span>
+              </button>
+
+              <button className="btn btn-outline hero-btn copy-email-btn" onClick={copyEmail}>
+                {copied ? <Check size={18} className="text-emerald" /> : <Copy size={18} />}
+                <span>{copied ? 'Email Copied!' : 'Copy Email'}</span>
+              </button>
             </div>
 
-            {/* Social Links */}
+            {/* Social Links (Twitter Removed) */}
             <div className="hero-socials">
-              <a href={personalDetails.github} target="_blank" rel="noopener noreferrer" className="social-icon" title="GitHub">
+              <span className="socials-title">Connect:</span>
+              <a href={personalDetails.github} target="_blank" rel="noopener noreferrer" className="social-icon" title="GitHub Profile">
                 <GithubIcon size={20} />
               </a>
-              <a href={personalDetails.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon" title="LinkedIn">
+              <a href={personalDetails.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon" title="LinkedIn Profile">
                 <LinkedinIcon size={20} />
               </a>
-              <a href={`mailto:${personalDetails.email}`} className="social-icon" title="Email">
+              <a href={`mailto:${personalDetails.email}`} className="social-icon" title="Send Email">
                 <Mail size={20} />
-              </a>
-              <a href={personalDetails.twitter} target="_blank" rel="noopener noreferrer" className="social-icon" title="Twitter">
-                <TwitterIcon size={20} />
               </a>
             </div>
           </div>
 
-          {/* Hero Graphic Right (Avatar & Floating Tech Orbit) */}
+          {/* Hero Graphic Right (Interactive Tech Orbit Card) */}
           <div className="hero-visual">
             <div className="avatar-wrapper">
               <div className="glow-ring"></div>
               
               <div className="avatar-card">
-                {/* Tech Avatar Illustration / SVG Graphic */}
                 <div className="avatar-avatar">
                   <div className="avatar-placeholder">
                     <span className="avatar-initials">SB</span>
-                    <span className="avatar-title">Backend Developer</span>
+                    <span className="avatar-title">Java & Microservices</span>
+                    <span className="avatar-sub">Developer</span>
                   </div>
                 </div>
 
                 {/* Floating Tech Badges around portrait */}
-                <div className="tech-orbit orbit-1" title="Java">
-                  <span className="orbit-badge java-badge">☕ Java</span>
+                <div className="tech-orbit orbit-1" title="Java 17/21 Core & OOP">
+                  <span className="orbit-badge java-badge">☕ Java 21</span>
                 </div>
-                <div className="tech-orbit orbit-2" title="Spring Boot">
+                <div className="tech-orbit orbit-2" title="Spring Boot Microservices">
                   <span className="orbit-badge spring-badge">🍃 Spring Boot</span>
                 </div>
-                <div className="tech-orbit orbit-3" title="MySQL">
-                  <span className="orbit-badge db-badge">🐬 MySQL</span>
+                <div className="tech-orbit orbit-3" title="MySQL & PostgreSQL DB">
+                  <span className="orbit-badge db-badge">🐬 SQL / ORM</span>
                 </div>
-                <div className="tech-orbit orbit-4" title="Microservices">
+                <div className="tech-orbit orbit-4" title="Microservices Architecture">
                   <span className="orbit-badge ms-badge">⚙️ Microservices</span>
                 </div>
-                <div className="tech-orbit orbit-5" title="Kafka">
-                  <span className="orbit-badge kafka-badge">📡 Kafka</span>
+                <div className="tech-orbit orbit-5" title="Apache Kafka Event Streaming">
+                  <span className="orbit-badge kafka-badge">📡 Apache Kafka</span>
                 </div>
-                <div className="tech-orbit orbit-6" title="Docker">
-                  <span className="orbit-badge docker-badge">🐳 Docker</span>
+                <div className="tech-orbit orbit-6" title="Docker & Kubernetes Observability">
+                  <span className="orbit-badge docker-badge">🐳 Docker / ELK</span>
                 </div>
               </div>
             </div>
@@ -138,24 +149,25 @@ const Hero = ({ onOpenResume }) => {
         .hero-badge {
           display: inline-flex;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.65rem;
           background: rgba(16, 185, 129, 0.1);
           color: #10b981;
           font-family: var(--font-mono);
           font-size: 0.85rem;
-          padding: 0.4rem 1rem;
+          font-weight: 500;
+          padding: 0.45rem 1.15rem;
           border-radius: 9999px;
-          border: 1px solid rgba(16, 185, 129, 0.25);
+          border: 1px solid rgba(16, 185, 129, 0.3);
           margin-bottom: 1.25rem;
         }
 
         .hero-title {
           font-size: 3.5rem;
-          font-weight: 800;
+          font-weight: 900;
           line-height: 1.1;
           color: #ffffff;
           margin-bottom: 1rem;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.03em;
         }
 
         .highlight-name {
@@ -164,11 +176,11 @@ const Hero = ({ onOpenResume }) => {
 
         .highlight-name .surname {
           color: #10b981;
-          text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+          text-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
         }
 
         .hero-role {
-          font-size: 1.35rem;
+          font-size: 1.3rem;
           color: var(--text-muted);
           font-weight: 500;
           margin-bottom: 1.25rem;
@@ -177,7 +189,7 @@ const Hero = ({ onOpenResume }) => {
 
         .hero-description {
           font-size: 1.1rem;
-          color: #9ca3af;
+          color: #94a3b8;
           max-width: 580px;
           margin-bottom: 2rem;
           line-height: 1.6;
@@ -186,20 +198,26 @@ const Hero = ({ onOpenResume }) => {
         .hero-actions {
           display: flex;
           align-items: center;
-          gap: 1.25rem;
+          gap: 1rem;
           margin-bottom: 2.5rem;
           flex-wrap: wrap;
         }
 
         .hero-btn {
-          padding: 0.85rem 1.75rem;
-          font-size: 1rem;
+          padding: 0.85rem 1.5rem;
+          font-size: 0.95rem;
         }
 
         .hero-socials {
           display: flex;
           align-items: center;
           gap: 1rem;
+        }
+
+        .socials-title {
+          font-size: 0.85rem;
+          color: var(--text-dim);
+          font-family: var(--font-mono);
         }
 
         .social-icon {
@@ -219,7 +237,7 @@ const Hero = ({ onOpenResume }) => {
         .social-icon:hover {
           color: #10b981;
           border-color: rgba(16, 185, 129, 0.4);
-          background: rgba(16, 185, 129, 0.1);
+          background: rgba(16, 185, 129, 0.12);
           transform: translateY(-3px);
         }
 
@@ -240,8 +258,8 @@ const Hero = ({ onOpenResume }) => {
           position: absolute;
           inset: -20px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(59, 130, 246, 0.1) 50%, transparent 70%);
-          filter: blur(20px);
+          background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, rgba(59, 130, 246, 0.15) 50%, transparent 70%);
+          filter: blur(22px);
           animation: pulseGlow 4s infinite ease-in-out;
         }
 
@@ -249,20 +267,20 @@ const Hero = ({ onOpenResume }) => {
           width: 100%;
           height: 100%;
           border-radius: 50%;
-          background: linear-gradient(145deg, #111827, #0b0f17);
-          border: 2px solid rgba(16, 185, 129, 0.3);
+          background: linear-gradient(145deg, #111827, #070a11);
+          border: 2px solid rgba(16, 185, 129, 0.35);
           display: flex;
           align-items: center;
           justify-content: center;
           position: relative;
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
         }
 
         .avatar-avatar {
           width: 260px;
           height: 260px;
           border-radius: 50%;
-          background: radial-gradient(circle, #1f293d 0%, #0b0f17 100%);
+          background: radial-gradient(circle, #1e293b 0%, #070a11 100%);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -274,7 +292,7 @@ const Hero = ({ onOpenResume }) => {
         }
 
         .avatar-initials {
-          font-size: 4rem;
+          font-size: 4.25rem;
           font-weight: 900;
           color: #10b981;
           display: block;
@@ -285,9 +303,17 @@ const Hero = ({ onOpenResume }) => {
 
         .avatar-title {
           font-size: 0.8rem;
-          color: var(--text-muted);
+          color: #e2e8f0;
           font-family: var(--font-mono);
           margin-top: 0.5rem;
+          display: block;
+          font-weight: 600;
+        }
+
+        .avatar-sub {
+          font-size: 0.7rem;
+          color: #10b981;
+          font-family: var(--font-mono);
           display: block;
         }
 
@@ -299,32 +325,37 @@ const Hero = ({ onOpenResume }) => {
         }
 
         .orbit-badge {
-          background: rgba(17, 24, 39, 0.9);
+          background: rgba(11, 15, 23, 0.92);
           border: 1px solid var(--border-color);
-          padding: 0.4rem 0.85rem;
+          padding: 0.45rem 0.9rem;
           border-radius: 9999px;
           font-size: 0.8rem;
           font-weight: 600;
           color: #ffffff;
-          box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-          backdrop-filter: blur(8px);
+          box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+          backdrop-filter: blur(10px);
           white-space: nowrap;
           display: block;
+          transition: transform 0.2s ease;
         }
 
-        .orbit-1 { top: -10px; left: 30%; animation-delay: 0s; }
-        .orbit-2 { top: 25%; right: -25px; animation-delay: 0.7s; }
-        .orbit-3 { bottom: 20%; right: -20px; animation-delay: 1.4s; }
-        .orbit-4 { bottom: -15px; left: 25%; animation-delay: 2.1s; }
-        .orbit-5 { bottom: 25%; left: -30px; animation-delay: 2.8s; }
-        .orbit-6 { top: 20%; left: -25px; animation-delay: 3.5s; }
+        .orbit-badge:hover {
+          transform: scale(1.08);
+        }
 
-        .java-badge { border-color: rgba(234, 179, 8, 0.4); }
-        .spring-badge { border-color: rgba(16, 185, 129, 0.4); }
-        .db-badge { border-color: rgba(59, 130, 246, 0.4); }
-        .ms-badge { border-color: rgba(139, 92, 246, 0.4); }
-        .kafka-badge { border-color: rgba(236, 72, 153, 0.4); }
-        .docker-badge { border-color: rgba(6, 182, 212, 0.4); }
+        .orbit-1 { top: -12px; left: 28%; animation-delay: 0s; }
+        .orbit-2 { top: 22%; right: -28px; animation-delay: 0.7s; }
+        .orbit-3 { bottom: 18%; right: -22px; animation-delay: 1.4s; }
+        .orbit-4 { bottom: -18px; left: 28%; animation-delay: 2.1s; }
+        .orbit-5 { bottom: 22%; left: -35px; animation-delay: 2.8s; }
+        .orbit-6 { top: 18%; left: -28px; animation-delay: 3.5s; }
+
+        .java-badge { border-color: rgba(245, 158, 11, 0.5); }
+        .spring-badge { border-color: rgba(16, 185, 129, 0.5); }
+        .db-badge { border-color: rgba(59, 130, 246, 0.5); }
+        .ms-badge { border-color: rgba(139, 92, 246, 0.5); }
+        .kafka-badge { border-color: rgba(236, 72, 153, 0.5); }
+        .docker-badge { border-color: rgba(6, 182, 212, 0.5); }
 
         /* Stats Bar */
         .stats-bar {
@@ -338,24 +369,27 @@ const Hero = ({ onOpenResume }) => {
           padding: 1.5rem;
           text-align: center;
           background: rgba(17, 24, 39, 0.7);
-          backdrop-filter: blur(10px);
+          backdrop-filter: blur(12px);
         }
 
         .stat-value {
           display: block;
-          font-size: 2.25rem;
-          font-weight: 800;
+          font-size: 2.35rem;
+          font-weight: 900;
           color: #10b981;
           line-height: 1;
           margin-bottom: 0.5rem;
           font-family: var(--font-mono);
+          text-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
         }
 
         .stat-label {
-          font-size: 0.9rem;
+          font-size: 0.875rem;
           color: var(--text-muted);
           font-weight: 500;
         }
+
+        .text-emerald { color: #10b981; }
 
         @media (max-width: 992px) {
           .hero-grid {

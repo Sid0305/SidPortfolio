@@ -1,8 +1,16 @@
-import React from 'react';
-import { User, CheckCircle2, FileText, Target, MapPin, Mail, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import { User, CheckCircle2, FileText, Target, MapPin, Mail, Phone, Copy, Check, Code } from 'lucide-react';
 import { personalDetails } from '../data/portfolioData';
 
 const About = ({ onOpenResume }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText(personalDetails.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
     <section id="about" className="section-padding about-section">
       <div className="container">
@@ -24,7 +32,7 @@ const About = ({ onOpenResume }) => {
                 <span className="profile-avatar-large">SB</span>
               </div>
               <h3 className="profile-name">{personalDetails.name}</h3>
-              <p className="profile-role">Java Backend Developer</p>
+              <p className="profile-role">Java Backend & Microservices Engineer</p>
 
               <div className="profile-details-list">
                 <div className="detail-item">
@@ -41,13 +49,21 @@ const About = ({ onOpenResume }) => {
                 </div>
               </div>
 
-              <div className="about-resume-cta">
+              <div className="about-cta-buttons">
                 <button 
                   className="btn btn-primary w-full"
                   onClick={onOpenResume}
                 >
                   <FileText size={18} />
                   <span>Download Resume</span>
+                </button>
+
+                <button 
+                  className="btn btn-outline w-full copy-btn-about"
+                  onClick={copyEmail}
+                >
+                  {copied ? <Check size={18} className="text-emerald" /> : <Copy size={18} />}
+                  <span>{copied ? 'Email Copied!' : 'Copy Email'}</span>
                 </button>
               </div>
             </div>
@@ -56,7 +72,7 @@ const About = ({ onOpenResume }) => {
           {/* Right Column: Bio Narrative & Focus */}
           <div className="about-content">
             <h3 className="about-heading">
-              Backend Developer specializing in <span className="highlight-text">Java & Microservices</span>
+              Backend Developer specializing in <span className="highlight-text">Java, Spring Boot & Distributed Systems</span>
             </h3>
 
             <p className="about-bio">
@@ -64,14 +80,14 @@ const About = ({ onOpenResume }) => {
             </p>
 
             <p className="about-bio-secondary">
-              My background includes designing REST APIs, integrating ABHA healthcare workflows, building microservice communication pipelines using Apache Kafka, and setting up distributed observability with ELK Stack, Zipkin, Prometheus, and Grafana.
+              My background includes designing layered REST APIs, integrating official ABHA healthcare gateways, building event streaming pipelines with Apache Kafka, and orchestrating full-stack observability using ELK Stack, Zipkin, Prometheus, and Grafana.
             </p>
 
             {/* Career Focus Highlights */}
             <div className="career-focus-wrapper">
               <h4 className="focus-title">
                 <Target size={18} className="focus-icon" />
-                Career Focus & Core Competencies
+                Core Engineering Competencies
               </h4>
 
               <div className="focus-grid">
@@ -85,6 +101,34 @@ const About = ({ onOpenResume }) => {
             </div>
           </div>
         </div>
+
+        {/* GitHub Live Developer Activity Badge */}
+        <div className="github-stats-container glass-card">
+          <div className="github-stats-header">
+            <div className="stats-title-group">
+              <Code size={20} className="text-emerald" />
+              <h3>GitHub Engineering Activity & Metrics</h3>
+            </div>
+            <a href={personalDetails.github} target="_blank" rel="noopener noreferrer" className="github-profile-link">
+              @Sid0305 on GitHub ↗
+            </a>
+          </div>
+
+          <div className="stats-widgets-grid">
+            <img 
+              src="https://github-readme-stats.vercel.app/api?username=Sid0305&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117" 
+              alt="Siddharth Bharti GitHub Stats" 
+              className="github-stat-img"
+              loading="lazy"
+            />
+            <img 
+              src="https://github-readme-streak-stats.herokuapp.com/?user=Sid0305&theme=tokyonight&hide_border=true&background=0d1117" 
+              alt="Siddharth Bharti GitHub Streak" 
+              className="github-stat-img"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </div>
 
       <style>{`
@@ -96,7 +140,8 @@ const About = ({ onOpenResume }) => {
           display: grid;
           grid-template-columns: 0.85fr 1.15fr;
           gap: 2.5rem;
-          align-items: center;
+          align-items: flex-start;
+          margin-bottom: 3rem;
         }
 
         .about-visual {
@@ -111,29 +156,29 @@ const About = ({ onOpenResume }) => {
           height: 100px;
           margin: 0 auto 1.25rem;
           border-radius: 50%;
-          background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
+          background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(59, 130, 246, 0.25));
           border: 2px solid #10b981;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+          box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
         }
 
         .profile-avatar-large {
           font-size: 2.25rem;
-          font-weight: 800;
+          font-weight: 900;
           color: #10b981;
         }
 
         .profile-name {
-          font-size: 1.35rem;
-          font-weight: 700;
+          font-size: 1.4rem;
+          font-weight: 800;
           color: #ffffff;
           margin-bottom: 0.25rem;
         }
 
         .profile-role {
-          font-size: 0.875rem;
+          font-size: 0.85rem;
           color: #10b981;
           font-family: var(--font-mono);
           margin-bottom: 1.5rem;
@@ -143,11 +188,11 @@ const About = ({ onOpenResume }) => {
           display: flex;
           flex-direction: column;
           gap: 0.75rem;
-          margin-bottom: 1.75rem;
+          margin-bottom: 1.5rem;
           text-align: left;
-          background: rgba(11, 15, 23, 0.6);
-          padding: 1rem;
-          border-radius: 8px;
+          background: rgba(7, 10, 17, 0.7);
+          padding: 1.15rem;
+          border-radius: 10px;
           border: 1px solid var(--border-color);
         }
 
@@ -164,9 +209,15 @@ const About = ({ onOpenResume }) => {
           flex-shrink: 0;
         }
 
+        .about-cta-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
         .about-heading {
           font-size: 1.75rem;
-          font-weight: 700;
+          font-weight: 800;
           line-height: 1.3;
           margin-bottom: 1.25rem;
           color: #ffffff;
@@ -185,7 +236,7 @@ const About = ({ onOpenResume }) => {
 
         .about-bio-secondary {
           font-size: 0.95rem;
-          color: #9ca3af;
+          color: #94a3b8;
           line-height: 1.6;
           margin-bottom: 2rem;
         }
@@ -193,13 +244,13 @@ const About = ({ onOpenResume }) => {
         .career-focus-wrapper {
           background: rgba(17, 24, 39, 0.6);
           padding: 1.5rem;
-          border-radius: 10px;
+          border-radius: 12px;
           border: 1px solid var(--border-color);
         }
 
         .focus-title {
           font-size: 1.05rem;
-          font-weight: 600;
+          font-weight: 700;
           color: #ffffff;
           margin-bottom: 1rem;
           display: flex;
@@ -220,7 +271,7 @@ const About = ({ onOpenResume }) => {
         .focus-item {
           display: flex;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.6rem;
           font-size: 0.875rem;
           color: var(--text-main);
         }
@@ -230,11 +281,71 @@ const About = ({ onOpenResume }) => {
           flex-shrink: 0;
         }
 
+        /* GitHub Activity Widget Container */
+        .github-stats-container {
+          padding: 1.75rem;
+          background: rgba(11, 15, 23, 0.85);
+          border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .github-stats-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 1.25rem;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .stats-title-group {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+
+        .stats-title-group h3 {
+          font-size: 1.1rem;
+          font-weight: 700;
+          color: #ffffff;
+        }
+
+        .github-profile-link {
+          font-size: 0.85rem;
+          color: #10b981;
+          text-decoration: none;
+          font-family: var(--font-mono);
+          transition: color 0.2s;
+        }
+
+        .github-profile-link:hover {
+          color: #34d399;
+          text-decoration: underline;
+        }
+
+        .stats-widgets-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem;
+          align-items: center;
+        }
+
+        .github-stat-img {
+          width: 100%;
+          height: auto;
+          border-radius: 10px;
+          border: 1px solid var(--border-color);
+        }
+
+        .text-emerald { color: #10b981; }
+
         @media (max-width: 850px) {
           .about-grid {
             grid-template-columns: 1fr;
           }
           .focus-grid {
+            grid-template-columns: 1fr;
+          }
+          .stats-widgets-grid {
             grid-template-columns: 1fr;
           }
         }

@@ -1,9 +1,9 @@
 import React from 'react';
-import { ArrowUp, Mail, Heart, Code2 } from 'lucide-react';
+import { ArrowUp, Mail, Code2, Terminal } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import { personalDetails } from '../data/portfolioData';
 
-const Footer = () => {
+const Footer = ({ onOpenTerminal }) => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -21,7 +21,7 @@ const Footer = () => {
               <span className="logo-name">Siddharth <span className="highlight">Bharti</span></span>
             </a>
             <p className="footer-tagline">
-              Java Backend Developer focused on Microservices, Spring Boot & Scalable Systems.
+              Java Backend Developer focused on Microservices, Spring Boot & Distributed Scalable Systems.
             </p>
           </div>
 
@@ -30,6 +30,7 @@ const Footer = () => {
             <ul className="footer-links">
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About</a></li>
+              <li><a href="#architecture">Architecture</a></li>
               <li><a href="#skills">Skills</a></li>
               <li><a href="#projects">Projects</a></li>
               <li><a href="#experience">Experience</a></li>
@@ -39,7 +40,7 @@ const Footer = () => {
           </div>
 
           <div className="footer-socials-col">
-            <h4 className="footer-title">Connect</h4>
+            <h4 className="footer-title">Connect & Dev Tools</h4>
             <div className="footer-socials-row">
               <a href={personalDetails.github} target="_blank" rel="noopener noreferrer" className="footer-social-btn" title="GitHub">
                 <GithubIcon size={18} />
@@ -50,6 +51,9 @@ const Footer = () => {
               <a href={`mailto:${personalDetails.email}`} className="footer-social-btn" title="Email">
                 <Mail size={18} />
               </a>
+              <button onClick={onOpenTerminal} className="footer-social-btn terminal-shortcut" title="Open Terminal CLI">
+                <Terminal size={18} />
+              </button>
             </div>
             <div className="vercel-badge">
               <span className="vercel-triangle">▲</span> Ready for Vercel Deployment
@@ -71,7 +75,7 @@ const Footer = () => {
 
       <style>{`
         .footer {
-          background: #070a10;
+          background: #04070d;
           border-top: 1px solid var(--border-color);
           padding-top: 4rem;
           padding-bottom: 2rem;
@@ -144,12 +148,19 @@ const Footer = () => {
           justify-content: center;
           transition: var(--transition);
           text-decoration: none;
+          cursor: pointer;
         }
 
         .footer-social-btn:hover {
           color: #10b981;
           border-color: #10b981;
-          background: rgba(16, 185, 129, 0.1);
+          background: rgba(16, 185, 129, 0.12);
+        }
+
+        .terminal-shortcut:hover {
+          color: #a78bfa;
+          border-color: #a78bfa;
+          background: rgba(139, 92, 246, 0.15);
         }
 
         .vercel-badge {

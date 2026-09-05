@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle, MessageSquare } from 'lucide-react';
-import { GithubIcon, LinkedinIcon, TwitterIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
 import confetti from 'canvas-confetti';
 import { personalDetails } from '../data/portfolioData';
 
@@ -108,10 +108,6 @@ const Contact = () => {
                 <a href={personalDetails.linkedin} target="_blank" rel="noopener noreferrer" className="social-pill">
                   <LinkedinIcon size={16} />
                   <span>LinkedIn</span>
-                </a>
-                <a href={personalDetails.twitter} target="_blank" rel="noopener noreferrer" className="social-pill">
-                  <TwitterIcon size={16} />
-                  <span>Twitter</span>
                 </a>
               </div>
             </div>
